@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>G6 — Guía de Ventas</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --white: #ffffff;
+      --dark: #0f172a;
+      --mid: #475569;
+      --light: #94a3b8;
+      --accent: #0077cc;
+      --accent-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--dark);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAVEGACIÓN ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.75rem 5%;
+    }
+
+    .brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: 1.5rem;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      text-decoration: none; color: var(--mid);
+      font-size: 0.8rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1px;
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── LAYOUT ── */
+    header, section {
+      max-width: 1200px; margin: 0 auto;
+      padding: 4rem 5%;
+    }
+
+    /* ── HERO ── */
+    .hero { text-align: center; padding-top: 6rem; }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: clamp(3rem, 10vw, 5rem);
+      text-transform: uppercase; line-height: 1; margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.25rem; color: var(--mid); max-width: 700px; margin: 0 auto 2rem;
+    }
+    .hero-img {
+      width: 100%; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      background: #eee;
+    }
+    .hero-img img { width: 100%; display: block; min-height: 200px; object-fit: cover; }
+
+    /* ── SECCIONES ── */
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 2.25rem;
+      text-transform: uppercase; margin-bottom: 2.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-title::after {
+      content: ''; height: 2px; flex-grow: 1;
+      background: var(--border);
+    }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex; gap: 0.5rem; margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .tab-btn {
+      padding: 0.75rem 1.5rem; border: none; background: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 0.95rem; color: var(--light);
+      cursor: pointer; text-transform: uppercase;
+      transition: var(--transition);
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--accent); border-bottom-color: var(--accent);
+    }
+
+    .tab-content { display: none; animation: fadeIn 0.4s ease; }
+    .tab-content.active {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── CARDS ── */
+    .fcard {
+      background: var(--white); border-radius: 16px;
+      overflow: hidden; border: 1px solid var(--border);
+      transition: var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .fcard:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px -5px rgba(0,0,0,0.08);
+      border-color: var(--accent);
+    }
+    .fcard-img { 
+      width: 100%; 
+      aspect-ratio: 16/9; 
+      object-fit: cover; 
+      background: #f1f5f9;
+    }
+    .fcard-body { padding: 1.5rem; }
+    .fcard-label {
+      font-size: 0.75rem; font-weight: 600;
+      color: var(--accent); text-transform: uppercase;
+      margin-bottom: 0.5rem; display: block;
+    }
+    .fcard-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.5rem;
+      margin-bottom: 0.75rem; color: var(--dark);
+    }
+    .fcard-desc { font-size: 0.95rem; color: var(--mid); }
+
+    /* ── BENEFIT BOX ── */
+    .benefit {
+      margin-top: 2.5rem; background: var(--dark);
+      color: var(--white); padding: 1.75rem;
+      border-radius: 12px; position: relative;
+      overflow: hidden;
+    }
+    .benefit::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%; background: var(--accent);
+    }
+    .benefit-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; text-transform: uppercase;
+      color: var(--accent); font-size: 0.85rem;
+      margin-bottom: 0.5rem; display: block;
+    }
+
+    /* ── SPECS TABLE ── */
+    .specs-comparison {
+      width: 100%; background: var(--white); border-radius: 16px;
+      border: 1px solid var(--border); overflow: hidden; margin-bottom: 2rem;
+    }
+    .specs-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .specs-table th, .specs-table td { padding: 1.25rem; border-bottom: 1px solid var(--border); }
+    .specs-table th {
+      background: var(--accent-soft); font-family: 'Barlow Condensed', sans-serif;
+      text-transform: uppercase; font-weight: 800; color: var(--accent); font-size: 1.1rem;
+    }
+    .spec-name { font-weight: 600; color: var(--mid); width: 30%; text-transform: uppercase; font-size: 0.85rem; }
+    .spec-value { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--dark); }
+    .highlight-v { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--white); padding: 4rem 5%;
+      border-top: 1px solid var(--border); text-align: center;
+    }
+    footer strong {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.5rem; font-weight: 900; margin-bottom: 1rem; display: block;
+    }
+    .footer-note {
+      font-size: 0.75rem; color: var(--light);
+      max-width: 700px; margin: 0 auto 1.5rem;
+    }
+    footer span { font-size: 0.7rem; color: var(--light); text-transform: uppercase; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 3.5rem; }
+      header, section { padding: 2.5rem 5%; }
+      .spec-name { width: 40%; }
+      .spec-value { font-size: 1.1rem; }
+      .specs-table th { font-size: 0.9rem; padding: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="brand">G6</div>
+    <div class="nav-links">
+      <a href="#design">Starship</a>
+      <a href="#cabin">Nebula</a>
+      <a href="#ultra-smart">Ultra Smart</a>
+      <a href="#performance">Ingeniería</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>XPENG G6</h1>
+    <p>Ultra Smart Coupé SUV | El equilibrio perfecto entre eficiencia y potencia.</p>
+    <div class="hero-img">
+      <img src="https://i.imgur.com/rAPmVJJ.jpg" alt="XPENG G6 Hero">
+    </div>
+  </header>
+
+  <!-- ═══ SECCIÓN DISEÑO ═══ -->
+  <section id="design">
+    <h2 class="section-title">Starship Design</h2>
+    
+    <div class="tab-content active">
+      <div class="fcard">
+        <img class="fcard-img" src="https://i.imgur.com/AS7eI4h.jpg" alt="Robot Face">
+        <div class="fcard-body">
+          <span class="fcard-label">Identidad Tecnológica</span>
+          <h3 class="fcard-title">Frente Robot Face</h3>
+          <p class="fcard-desc">Barra de luz LED integrada que proyecta una identidad futurista y distintiva.</p>
+        </div>
+      </div>
+      <div class="fcard">
+        <img class="fcard-img" src="https://i.imgur.com/KlR9j2W.jpg" alt="Aerodinámica">
+        <div class="fcard-body">
+          <span class="fcard-label">Estética Deportiva</span>
+          <h3 class="fcard-title">Silueta Fastback</h3>
+          <p class="fcard-desc">Líneas aerodinámicas tipo coupé, manijas ocultas y spoiler ducktail que mejora la estabilidad.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <span class="benefit-label">Beneficio para el cliente</span>
+      <p>Diseño aerodinámico que mejora la eficiencia energética y crea una apariencia tecnológica distintiva que no pasa desapercibida.</p>
+    </div>
+  </section>
+
+  <!-- ═══ SECCIÓN CABINA ═══ -->
+  <section id="cabin">
+    <h2 class="section-title">Nebula Cabin</h2>
+
+    <div class="tab-content active">
+      <div class="fcard">
+        <img class="fcard-img" src="https://i.imgur.com/qU5wEXh.png" alt="Confort Interior">
+        <div class="fcard-body">
+          <span class="fcard-label">Lounge Inmersivo</span>
+          <h3 class="fcard-title">Materiales Premium</h3>
+          <p class="fcard-desc">Asientos en piel Nappa con funciones de ventilación, calefacción, masaje y memorias eléctricas.</p>
+        </div>
+      </div>
+      <div class="fcard">
+        <!-- FALTA ESTE LINK: sustituye LINK_AQUI por el código de tu imagen -->
+        <img class="fcard-img" src="https://i.imgur.com/FFewIwJ.png" alt="Atmósfera">
+        <div class="fcard-body">
+          <span class="fcard-label">Atmósfera y Espacio</span>
+          <h3 class="fcard-title">Techo Panorámico</h3>
+          <p class="fcard-desc">2.12 m² de cristal con bloqueo de rayos UV del 99.9% y vidrios acústicos para un viaje silencioso.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <span class="benefit-label">Beneficio para el cliente</span>
+      <p>Mayor comodidad, amplitud y aislamiento acústico para una experiencia premium en cada viaje, transformando el auto en un espacio de descanso.</p>
+    </div>
+  </section>
+
+  <!-- ═══ SECCIÓN TECNOLOGÍA ═══ -->
+  <section id="ultra-smart">
+    <h2 class="section-title">Ultra Inteligente</h2>
+    
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('smart', 'brain', this)">Cerebro Digital</button>
+      <button class="tab-btn" onclick="switchTab('smart', 'safety', this)">Seguridad XPILOT</button>
+    </div>
+
+    <div id="smart-brain" class="tab-content active">
+      <div class="fcard">
+        <img class="fcard-img" src="https://i.imgur.com/KHmsMiR.jpeg" alt="Procesamiento">
+        <div class="fcard-body">
+          <span class="fcard-label">Procesamiento</span>
+          <h3 class="fcard-title">Snapdragon 8295P</h3>
+          <p class="fcard-desc">Chip de última generación para una experiencia digital fluida en el Full-Scene XOS Cockpit.</p>
+        </div>
+      </div>
+      <div class="fcard">
+        <img class="fcard-img" src="https://i.imgur.com/0CzYNdn.jpeg" alt="Audio">
+        <div class="fcard-body">
+          <span class="fcard-label">Multimedia</span>
+          <h3 class="fcard-title">XOPERA Sound</h3>
+          <p class="fcard-desc">Sistema de 18 altavoces que crea una experiencia de audio inmersiva de alta fidelidad.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="smart-safety" class="tab-content">
+      <div class="fcard">
+        <img class="fcard-img" src="https://i.imgur.com/PcqVZbR.jpeg" alt="XPILOT">
+        <div class="fcard-body">
+          <span class="fcard-label">Asistencia</span>
+          <h3 class="fcard-title">XPILOT Assist</h3>
+          <p class="fcard-desc">Sistemas avanzados de conducción, estacionamiento y seguridad activa.</p>
+        </div>
+      </div>
+      <div class="fcard">
+        <img class="fcard-img" src="https://i.imgur.com/oZeVKx7.jpeg" alt="Batería Protegida">
+        <div class="fcard-body">
+          <span class="fcard-label">Protección</span>
+          <h3 class="fcard-title">Triple-Layer Shield</h3>
+          <p class="fcard-desc">Arquitectura 4-3-4 diseñada para proteger la batería contra impactos y sobrecalentamiento.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <span class="benefit-label">Beneficio para el cliente</span>
+      <p>Mayor confianza y tranquilidad al conducir gracias a un sistema que monitorea el entorno y ayuda a prevenir riesgos en cualquier situación.</p>
+    </div>
+  </section>
+
+  <!-- ═══ SECCIÓN INGENIERÍA ═══ -->
+  <section id="performance">
+    <h2 class="section-title">Ingeniería y Confort</h2>
+    
+    <div class="specs-comparison">
+      <table class="specs-table">
+        <thead>
+          <tr>
+            <th>Especificaciones</th>
+            <th>Long Range Pro</th>
+            <th>AWD Performance Pro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="spec-name">Autonomía (WLTP)</td><td class="spec-value highlight-v">525 km</td><td class="spec-value highlight-v">510 km</td></tr>
+          <tr><td class="spec-name">Aceleración 0-100 km/h</td><td class="spec-value">6.7 s</td><td class="spec-value">4.1 s</td></tr>
+          <tr><td class="spec-name">Tracción</td><td class="spec-value">Trasera (RWD)</td><td class="spec-value">Integral (AWD)</td></tr>
+          <tr><td class="spec-name">Potencia </td><td class="spec-value">292 hp</td><td class="spec-value">494 hp</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+      <div class="fcard">
+        <img class="fcard-img" src="https://i.imgur.com/4kLKqQR.jpeg" alt="Suspensión">
+        <div class="fcard-body">
+          <span class="fcard-label">Control</span>
+          <h3 class="fcard-title">Suspensión SACHS</h3>
+          <p class="fcard-desc">Delantera de doble horquilla y trasera independiente para máxima estabilidad y precisión.</p>
+        </div>
+      </div>
+      <div class="fcard">
+        <img class="fcard-img" src="https://i.imgur.com/iYCwEFz.jpeg" alt="Refinamiento">
+        <div class="fcard-body">
+          <span class="fcard-label">Refinamiento</span>
+          <h3 class="fcard-title">NVH Premium</h3>
+          <p class="fcard-desc">Optimización estructural y filtrado de vibraciones para un confort total.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <span class="benefit-label">Beneficio para el cliente</span>
+      <p>Conducción más suave, mayor estabilidad y reducción drástica del ruido en carretera para un confort total.</p>
+    </div>
+  </section>
+
+  <footer>
+    <strong>XPENG G6</strong>
+    <p class="footer-note">Las imágenes son de carácter ilustrativo. Especificaciones sujetas a cambios sin previo aviso.</p>
+    <span>Uso Interno · Guía de Ventas 2025</span>
+  </footer>
+
+  <script>
+    function switchTab(section, tab, btn) {
+      document.querySelectorAll('[id^="' + section + '-"]').forEach(el => el.classList.remove('active'));
+      btn.closest('.tabs').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(section + '-' + tab).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
